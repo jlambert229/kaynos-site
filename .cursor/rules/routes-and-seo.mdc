@@ -1,0 +1,25 @@
+---
+description: Kaynos Site — per-route SEO via <Seo>, and the publicRoutes.mjs single source of truth that must stay in sync with App.jsx routes.
+globs: src/**/*.{js,jsx},scripts/publicRoutes.mjs
+alwaysApply: false
+---
+
+# Routes & SEO
+
+## Single source of truth for routes
+
+`scripts/publicRoutes.mjs` `publicRoutes[]` is canonical for sitemap, prerender artifacts, and e2e nav. **It must stay in sync with the static `<Route path="…">` entries in `src/App.jsx`.** Adding/removing/renaming a public route means editing **both** — otherwise the page won't prerender, won't be in the sitemap, and prerender-SEO verification fails the build.
+
+Each entry: `{ path, priority, changefreq, e2eHeading? }`. Add `e2eHeading` (a regex matching the page's H1) for routes covered by navigation smoke tests.
+
+## Per-route SEO
+
+Every page renders `<Seo title="…" path="…" description="…" />` (`src/components/Seo.jsx`). It builds canonical URL, Open Graph, Twitter, and BreadcrumbList JSON-LD automatically. Don't hand-write `<Helmet>` meta in pages — use `<Seo>`.
+
+- `title` ≤ 60 chars, `description` ≤ 160 (DEV warns past these SERP budgets). `<Seo>` appends `| Kaynos` if no `|`.
+- Use `noIndex` for pages that shouldn't be crawled.
+- `path` passed to `<Seo>` must match the route's `path` in `publicRoutes.mjs`.
+
+## Verify
+
+`npm run build` runs the prerender + SEO/header verification chain. For layout/prerendered-HTML changes, do a real browser/Playwright check — `vite build` succeeding is not proof the rendered output is correct.

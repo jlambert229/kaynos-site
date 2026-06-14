@@ -1,0 +1,23 @@
+---
+description: Kaynos Site core — marketing site (React 19 + Vite prerender), Netlify build economy, no secrets.
+alwaysApply: true
+---
+
+# Kaynos Site core
+
+Marketing/brochure site (React 19 + Vite, prerendered to static HTML via `vite-prerender-plugin`). Source in `src/`, static assets in `public/`, build/verify scripts in `scripts/`. Sibling repos: `kaynos` (product), `kaynos-docs` (docs) — keep links, naming, and messaging consistent across sites.
+
+## Rules
+
+- Do what was asked; avoid scope creep. Read before editing. Prefer editing existing files.
+- **No secrets / `.env` files.** Keep API and design-tool (Figma) tokens in local env or CI secrets.
+- Don't drop scratch markdown in the repo root.
+- Default branch is **`main`**. Merging a PR → production Netlify deploy.
+- **Tracker is Linear (`KAY-` prefix)** — authoritative here, overrides any global Jira/`CX-` default. Branch `<type>/KAY-<n>-<desc>`, commit `<type>: <desc> [KAY-<n>]`. See `linear-cli`.
+
+## Build economy (real constraint)
+
+Each PR costs **two Netlify builds** against a monthly quota (one preview on push, one prod on merge). Quota exhaustion shows as `state: error` / `Skipped due to account credit usage exceeded` — `main` is fine, the deploy just didn't run.
+
+- **Bundle related fixes into one PR.** Open a PR when a logical unit is ready, not per file. 5 micro-PRs/day = 10 builds.
+- Build is `node scripts/build.mjs`; a long `postbuild` chain generates the sitemap, security.txt, CSP, and verifies prerender SEO + headers. Run `npm run build` before merging UI/routing changes.

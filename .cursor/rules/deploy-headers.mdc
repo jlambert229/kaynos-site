@@ -1,0 +1,29 @@
+---
+description: Kaynos Site — CSP/security headers and redirects only prove correct on a real Netlify deploy; verify on the preview before merging.
+globs: netlify.toml,dist/_headers,scripts/compute-csp.mjs,scripts/verify-*.mjs
+alwaysApply: false
+---
+
+# Deploy headers & CSP
+
+Anything shipped via `netlify.toml` or `dist/_headers` (CSP, HSTS, cache-control, redirects) **only proves correct on a real Netlify deploy** — local `vite build` won't catch it. The CSP is computed at build time by `scripts/compute-csp.mjs`; the `postbuild` chain runs `verify-dist-headers.mjs` and `verify-sitemap-dist.mjs`.
+
+## Before merging header/CSP/redirect changes
+
+Pull the **deploy preview's** real headers:
+
+```bash
+curl -sIL "https://deploy-preview-<N>--kaynos-site.netlify.app/" | grep -iE "^content-security|^cache-control|^location"
+```
+
+A wrong header merged to prod costs a full production round-trip to roll back.
+
+## When a deploy looks stuck
+
+Check Netlify directly instead of polling the live URL:
+
+```bash
+netlify api listSiteDeploys --data '{"site_id":"49f32a31-dde3-4af1-92e7-821740749f5e","per_page":5}'
+```
+
+A credit-cap `Skipped` deploy retries with `netlify api createSiteBuild` once credit is restored — the same `main` deploys.
