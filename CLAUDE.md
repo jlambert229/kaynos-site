@@ -14,20 +14,13 @@
 - Do not commit secrets or `.env` files; keep API or design-tool tokens in local env or CI secrets, not the repo.
 - Avoid dropping scratch markdown or one-off artifacts in the repo root.
 
-## Multi-agent and swarm (Claude Code + claude-flow)
+## Multi-agent work
 
-This repo includes `.claude-flow/` and `.swarm/`. Use **Claude Code Task subagents** as the main parallel execution path for implementation work.
+Use **Task subagents** as the main parallel execution path for implementation work.
 
 - **Parallelism:** For independent lanes (e.g. copy updates in `src/`, SEO meta in `index.html`, Playwright specs, Netlify headers), schedule **all** Task calls in **one** assistant message with explicit file ownership per agent.
 - **Batching:** Combine todo updates in a single TodoWrite when you track work.
 - **No status polling:** After spawning subagents, wait for their outputs before issuing more tool calls in that turn.
-- **CLI vs Task:** `npx @claude-flow/cli@latest` is for swarm init, memory, hooks, and diagnostics. It does not replace Task subagents for edits and refactors.
-
-Suggested swarm init when using hierarchical coordination:
-
-```bash
-npx @claude-flow/cli@latest swarm init --topology hierarchical --max-agents 8 --strategy specialized
-```
 
 ### Subagent brief template (paste into every Task)
 
@@ -42,15 +35,9 @@ npx @claude-flow/cli@latest swarm init --topology hierarchical --max-agents 8 --
 - Parallelize **copy and layout** in different route folders, **SEO/meta** vs **component** refactors, or **Playwright** additions vs **Vite** config when they do not touch the same lines.
 - Serialize work that edits the **same** route component or global CSS tokens at once.
 
-## Power settings (MCP, memory, claude-flow)
+## Docs lookup
 
-- **Docs:** For Vite 8, React 19, `react-helmet-async`, `vite-prerender-plugin`, or Playwright behavior, use **current docs** (for example **Context7**) instead of guessing.
-- **Daemon / doctor:** `npx @claude-flow/cli@latest daemon start` for long swarm sessions; `doctor --fix` when claude-flow misbehaves.
-- **Memory namespace:** Store cross-session marketing decisions under `kaynos-site` (for example `hero-copy-2026`, `analytics-snippet-location`).
-
-```bash
-npx @claude-flow/cli@latest memory store --key "<key>" --value "<decision>" --namespace kaynos-site
-```
+- For Vite 8, React 19, `react-helmet-async`, `vite-prerender-plugin`, or Playwright behavior, use **current docs** instead of guessing.
 
 ## Build, test, and preview
 
@@ -101,7 +88,3 @@ Prefer the **`linear` CLI** in the shell for issue **CRUD**, bulk field updates 
 ## Pull requests and production deploys
 
 Use **GitHub pull requests (PRs)** for changes that should go through review. Target **`main`** (this repo's default branch; it is not `master` here). **Merging a PR into `main`** triggers **production** Netlify deploys for the linked marketing site. Additional jobs may exist under `.github/workflows/`. Treat a merge as production-impacting: run `npm run build` and relevant tests before merging, and follow org rules for Netlify production confirmation when using deploy CLIs.
-
-## Support
-
-- claude-flow: https://github.com/ruvnet/claude-flow

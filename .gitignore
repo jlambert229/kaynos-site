@@ -10,6 +10,7 @@ tests/e2e/report
 test-results
 playwright-report
 .swarm/
+.claude/
 deno.lock
 
 # Local worktree directories (used for parallel-agent workflows;
