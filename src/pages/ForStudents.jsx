@@ -90,7 +90,7 @@ export default function ForStudents() {
               </p>
             </div>
             <div className="students-message-card">
-              <h2>Safe for kids</h2>
+              <h2>No social features</h2>
               <p>
                 Only your coach and you can see sessions they&apos;ve shared
                 with you. There are no social features, no public
