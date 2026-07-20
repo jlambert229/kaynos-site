@@ -80,7 +80,7 @@ export default function Security() {
               <li>No third-party analytics or tracking on the marketing site</li>
               <li>GDPR-ready: data export and deletion on request</li>
               <li>Voice dictation and transcripts (our speech-to-text provider): audio is processed only to produce your transcript</li>
-              <li>Your videos and notes are never used to train AI models</li>
+              <li>We don&apos;t use your videos or notes to train our own AI models</li>
             </ul>
           </section>
 

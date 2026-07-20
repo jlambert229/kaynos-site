@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 /* Round-4 audit: Plausible event tagging, comparison-table competitor
  * pricing removed (cherry-picked + drifts out of date), and the
- * /for/students "Safe for kids" card linking to /privacy#minors.
+ * /for/students "No social features" card linking to /privacy#minors.
  *
  * These assertions guard against silent breakage of the event tags
  * (a class removal would silently un-track a CTA) and against a
@@ -44,7 +44,7 @@ test.describe("Round-4 instrumentation", () => {
     expect(headerText).toContain("OnForm");
   });
 
-  test("safe-for-kids card on /for/students links to the minors anchor", async ({ page }) => {
+  test("no-social-features card on /for/students links to the minors anchor", async ({ page }) => {
     await page.goto("/for/students");
     const link = page.getByRole("link", { name: /how we handle minors/i });
     await expect(link).toBeVisible();
